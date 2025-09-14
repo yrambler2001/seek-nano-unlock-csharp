@@ -1,0 +1,60 @@
+# top-most EditorConfig file
+root = true
+
+[*.cs]
+# Indentation and tabs/spaces
+indent_style = space
+indent_size = 2
+tab_width = 2
+
+# Line length / max column limit
+max_line_length = 100
+
+# Using directives
+dotnet_sort_system_directives_first = true
+# Google wants System first, then other usings alphabetically
+# Also ensure usings are placed at top outside namespaces if possible
+
+# Naming rules
+
+# Define styles
+dotnet_naming_style.pascal_case_style.capitalization = pascal_case
+dotnet_naming_style.camel_case_style.capitalization = camel_case
+dotnet_naming_style.underscore_camel_style.capitalization = camel_case
+dotnet_naming_style.underscore_camel_style.required_prefix = _
+# Note: required_prefix means prefixing with underscore
+
+# Symbol groups
+dotnet_naming_symbols.public_methods.applicable_kinds = method
+dotnet_naming_symbols.public_methods.applicable_accessibilities = public
+dotnet_naming_symbols.public_methods.applicable_modifiers = none
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private, internal, protected_internal, protected
+dotnet_naming_symbols.private_fields.applicable_modifiers = none
+
+dotnet_naming_symbols.interfaces.applicable_kinds = interface
+dotnet_naming_symbols.interfaces.applicable_accessibilities = public, internal, protected, private
+
+# Naming rules
+dotnet_naming_rule.public_methods_should_be_pascal.rule = public_methods
+dotnet_naming_rule.public_methods_should_be_pascal.style = pascal_case_style
+dotnet_naming_rule.public_methods_should_be_pascal.severity = warning
+
+dotnet_naming_rule.private_fields_should_have_underscore_camel.rule = private_fields
+dotnet_naming_rule.private_fields_should_have_underscore_camel.style = underscore_camel_style
+dotnet_naming_rule.private_fields_should_have_underscore_camel.severity = suggestion
+
+dotnet_naming_rule.interfaces_should_start_with_I.rule = interfaces
+dotnet_naming_rule.interfaces_should_start_with_I.style = pascal_case_style
+dotnet_naming_rule.interfaces_should_start_with_I.severity = warning
+
+# Other code style rules (spacing, braces, etc.)
+csharp_space_after_keywords_in_control_flow_statements = true
+csharp_space_before_open_square_brackets = false
+csharp_space_before_semicolons = false
+csharp_new_line_before_open_brace = none  # No line break before opening brace
+csharp_new_line_between_closing_and_else = false  # No break between } and else
+
+# Brace usage: always even when optional
+csharp_preserve_single_line_blocks = false  # Enforce braces
